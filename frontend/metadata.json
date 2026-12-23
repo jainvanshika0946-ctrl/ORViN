@@ -1,0 +1,6 @@
+{
+  "name": "Campus Energy Desk",
+  "description": "Facility energy monitoring workspace for campus buildings, transformers, and meter data quality.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

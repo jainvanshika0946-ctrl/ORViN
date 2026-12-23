@@ -1,0 +1,198 @@
+@import "tailwindcss";
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --bg-canvas: #F1F4F8;
+  --bg-panel: #FFFFFF;
+  --bg-subtle: #F7F9FB;
+  --bg-active: #E8EFF7;
+  --bg-hover: #EEF2F7;
+  --border-hairline: #D6DEE6;
+  --border-strong: #B8C5D4;
+
+  --text-primary: #14202E;
+  --text-secondary: #3E5166;
+  --text-muted: #5C6F84;
+
+  --accent: #1D4E89;
+  --accent-hover: #163E6E;
+  --accent-text-on: #FFFFFF;
+
+  --status-normal: #1F7A4C;
+  --status-normal-bg: #EAF5EF;
+  --status-watch: #B26A00;
+  --status-watch-bg: #FCF4E6;
+  --status-alert: #B42318;
+  --status-alert-bg: #FCECEB;
+
+  --chart-actual: #1D4E89;
+  --chart-expected-fill: #DCE6F2;
+  --chart-expected-stroke: #A9BDD4;
+  --chart-baseline: #5B6B8C;
+  --chart-sanctioned: #3B4959;
+  --chart-sim: #B26A00;
+  --chart-sim-fill: rgba(178, 106, 0, 0.14);
+  --chart-grid: #E4EAF0;
+  --chart-axis: #5C6F84;
+  --chart-series-1: #1D4E89;
+  --chart-series-2: #3F6D9E;
+  --chart-series-3: #4E7F85;
+  --chart-series-4: #6B7B99;
+
+  --focus-ring: #1D4E89;
+  --scrollbar-thumb: #C3CEDB;
+  --scrollbar-track: transparent;
+}
+
+.dark {
+  --bg-canvas: #0F161E;
+  --bg-panel: #16202B;
+  --bg-subtle: #1B2734;
+  --bg-active: #1E3045;
+  --bg-hover: #1C2938;
+  --border-hairline: #263444;
+  --border-strong: #364A61;
+
+  --text-primary: #E8EEF5;
+  --text-secondary: #B7C5D6;
+  --text-muted: #8FA3B8;
+
+  --accent: #6CA6E8;
+  --accent-hover: #87B8EE;
+  --accent-text-on: #0C141C;
+
+  --status-normal: #3FB978;
+  --status-normal-bg: rgba(63, 185, 120, 0.14);
+  --status-watch: #E09F3E;
+  --status-watch-bg: rgba(224, 159, 62, 0.15);
+  --status-alert: #E56B6F;
+  --status-alert-bg: rgba(229, 107, 111, 0.15);
+
+  --chart-actual: #6CA6E8;
+  --chart-expected-fill: rgba(108, 166, 232, 0.16);
+  --chart-expected-stroke: rgba(108, 166, 232, 0.36);
+  --chart-baseline: #93A4C4;
+  --chart-sanctioned: #B7C5D6;
+  --chart-sim: #E09F3E;
+  --chart-sim-fill: rgba(224, 159, 62, 0.2);
+  --chart-grid: #223040;
+  --chart-axis: #8FA3B8;
+  --chart-series-1: #6CA6E8;
+  --chart-series-2: #5A8EC7;
+  --chart-series-3: #5CA4A9;
+  --chart-series-4: #8A9BC0;
+
+  --focus-ring: #6CA6E8;
+  --scrollbar-thumb: #314357;
+  --scrollbar-track: transparent;
+}
+
+@layer base {
+  html,
+  body,
+  #root {
+    height: 100%;
+    margin: 0;
+    padding: 0;
+    font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+    font-size: 16px;
+    line-height: 1.5;
+    background-color: var(--bg-canvas);
+    color: var(--text-primary);
+    -webkit-font-smoothing: antialiased;
+    text-align: left;
+  }
+
+  .dark body {
+    letter-spacing: 0.005em;
+  }
+
+  h1,
+  h2,
+  h3 {
+    text-wrap: balance;
+  }
+
+  /* High-contrast focus ring on all interactive controls */
+  a:focus-visible,
+  button:focus-visible,
+  input:focus-visible,
+  select:focus-visible,
+  textarea:focus-visible,
+  [tabindex]:focus-visible {
+    outline: 2px solid var(--focus-ring);
+    outline-offset: 2px;
+  }
+}
+
+.tabular-nums {
+  font-variant-numeric: tabular-nums;
+}
+
+/* Subtle internal scrollbars for explicitly bounded containers */
+.desk-scroll {
+  scrollbar-width: thin;
+  scrollbar-color: var(--scrollbar-thumb) var(--scrollbar-track);
+}
+
+.desk-scroll::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+.desk-scroll::-webkit-scrollbar-track {
+  background: var(--scrollbar-track);
+}
+
+.desk-scroll::-webkit-scrollbar-thumb {
+  background-color: var(--scrollbar-thumb);
+  border-radius: 3px;
+}
+
+/* Custom studio range input */
+input[type="range"].desk-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  background: transparent;
+  cursor: pointer;
+}
+
+input[type="range"].desk-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-strong);
+}
+
+input[type="range"].desk-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--accent);
+  border: 2px solid var(--bg-panel);
+  margin-top: -6px;
+}
+
+input[type="range"].desk-slider::-moz-range-track {
+  height: 4px;
+  border-radius: 2px;
+  background: var(--border-strong);
+}
+
+input[type="range"].desk-slider::-moz-range-thumb {
+  width: 16px;
+  height: 16px;
+  border-radius: 4px;
+  background: var(--accent);
+  border: 2px solid var(--bg-panel);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+  }
+}

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Campus Energy Desk</title>
+<style>
+:root{--bg:#edf0f2;--card:#fff;--ink:#1b2430;--mut:#64707d;--line:#d5dbe1;--acc:#1f4e79;--ok:#2f7d5b;--wn:#c98200;--bd:#c0392b;--okb:#e1f0e8;--wnb:#f9edcf;--bdb:#f7dcd8;--band:#cfe0ef;color-scheme:light}
+@media(prefers-color-scheme:dark){:root{--bg:#12171d;--card:#1b222b;--ink:#e6ebf0;--mut:#93a0ad;--line:#2d3743;--acc:#7fb3e6;--ok:#58c08f;--wn:#e3a92f;--bd:#ef7a6b;--okb:#1d3a2e;--wnb:#3b3115;--bdb:#43211d;--band:#27425b;color-scheme:dark}}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 "Segoe UI",system-ui,-apple-system,Roboto,sans-serif}
+.w{max-width:1100px;margin:0 auto;padding:18px 16px 48px}
+header{display:flex;flex-wrap:wrap;gap:10px 20px;align-items:center;justify-content:space-between;border-bottom:2px solid var(--ink);padding-bottom:10px}
+h1{font-size:22px;margin:0}
+.site{display:flex;gap:10px;align-items:center;font-size:14px;color:var(--mut)}
+select,input,button{font:inherit;color:var(--ink)}
+select,input[type=text],input[type=number],input[type=date]{padding:6px 10px;border:1px solid var(--line);border-radius:6px;background:var(--card)}
+nav{display:flex;gap:4px;margin:14px 0 20px;overflow-x:auto}
+nav a{padding:7px 14px;border-radius:6px;color:var(--mut);text-decoration:none;font-weight:600;white-space:nowrap}
+nav a.on{background:var(--ink);color:var(--bg)}
+a:focus-visible,button:focus-visible,input:focus-visible,select:focus-visible,summary:focus-visible{outline:2px solid var(--acc);outline-offset:2px}
+h2{font-size:26px;line-height:1.2;margin:0 0 6px;letter-spacing:-.3px;max-width:32em}
+.sub{color:var(--mut);margin:0 0 18px;max-width:46em}
+.note{background:var(--wnb);padding:8px 14px;border-radius:6px;font-size:14px;margin:0 0 18px}
+.err{background:var(--bdb);padding:14px 16px;border-radius:6px}
+.stats{display:grid;grid-template-columns:repeat(auto-fit,minmax(190px,1fr));border:1px solid var(--line);background:var(--card);margin-bottom:22px}
+.stats div{padding:12px 16px;border-right:1px solid var(--line)}
+.stats b{display:block;font-size:22px}.stats small{color:var(--mut)}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:4px;margin-bottom:20px}
+.panel>h3{margin:0;padding:12px 16px;font-size:16px;border-bottom:1px solid var(--line);display:flex;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.panel>h3 span{font-weight:400;color:var(--mut);font-size:14px}
+.pad{padding:12px 16px}
+.todo{padding:12px 16px;border-top:1px solid var(--line);cursor:pointer}
+.panel>h3+.todo{border-top:0}.todo:hover{background:var(--bg)}
+.todo p{margin:2px 0 0;color:var(--mut);max-width:50em}
+.pill{padding:1px 9px;border-radius:10px;font-size:13px;font-weight:600;white-space:nowrap}
+.s-normal{background:var(--okb);color:var(--ok)}.s-watch{background:var(--wnb);color:var(--wn)}
+.s-needs_look{background:var(--bdb);color:var(--bd)}.s-no_data{background:var(--line);color:var(--mut)}
+.tbl{width:100%;border-collapse:collapse;font-size:15px}
+.tbl th{text-align:left;font-weight:600;color:var(--mut);padding:8px 12px;border-bottom:1px solid var(--line);white-space:nowrap}
+.tbl td{padding:8px 12px;border-top:1px solid var(--line);vertical-align:middle}
+.tbl tr.click{cursor:pointer}.tbl tr.click:hover{background:var(--bg)}
+.num{text-align:right;font-variant-numeric:tabular-nums}.mut{color:var(--mut);font-size:14px}
+.bar{height:8px;background:var(--bg);border-radius:4px;min-width:90px;overflow:hidden}.bar i{display:block;height:100%}
+.scroll{overflow-x:auto}.tall{max-height:520px;overflow:auto}
+.bl{display:grid;grid-template-columns:240px 1fr;gap:20px}
+@media(max-width:800px){.bl{grid-template-columns:1fr}}
+.pick button{display:block;width:100%;text-align:left;padding:8px 12px;background:none;border:0;border-bottom:1px solid var(--line);cursor:pointer}
+.pick button.on{background:var(--ink);color:var(--bg)}
+.tools{display:flex;gap:10px;flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line);align-items:center}
+.btn{font-size:14px;padding:5px 12px;border:1px solid var(--line);border-radius:6px;background:var(--card);cursor:pointer;margin-right:6px}
+.btn:hover{background:var(--bg)}.btn.main{background:var(--acc);color:var(--bg);border-color:var(--acc)}
+.tabs{display:inline-flex;border:1px solid var(--line);border-radius:6px;overflow:hidden}
+.tabs button{border:0;background:var(--card);padding:5px 12px;cursor:pointer}.tabs button.on{background:var(--ink);color:var(--bg)}
+svg{width:100%;height:auto;display:block}svg text{fill:var(--mut);font-size:11px}
+.leg{display:flex;gap:16px;flex-wrap:wrap;padding:0 16px 12px;font-size:13px;color:var(--mut)}
+form.set{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px;padding:16px}
+form.set label{display:block;font-size:14px;color:var(--mut)}form.set input{width:100%;margin-top:4px}
+details summary{cursor:pointer;padding:10px 16px;font-weight:600}
+.foot{color:var(--mut);font-size:13px;margin-top:26px;max-width:50em}
+</style>
+</head>
+<body>
+<div class="w">
+<header>
+  <h1>Campus Energy Desk</h1>
+  <div class="site"><label for="siteSel">Campus</label><select id="siteSel"></select><span id="asOf"></span></div>
+</header>
+<nav id="nav">
+  <a href="#overview">Overview</a><a href="#buildings">Buildings</a><a href="#transformers">Transformers</a>
+  <a href="#quality">Data quality</a><a href="#settings">Settings</a>
+</nav>
+<main id="view"><p class="mut">Loading...</p></main>
+<p class="foot">Readings and weather come from the Building Data Genome Project 2 dataset. Sanctioned loads, transformers and power factor are not in that dataset: they are simulated and can be edited in Settings.</p>
+</div>
+<script>
+const API = (window.API_BASE || "") + "/api";
+const $ = (s) => document.querySelector(s);
+const esc = (s) => String(s == null ? "" : s).replace(/[&<>"']/g, (c) => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const fmt = (n) => (n == null ? "n/a" : Number(n).toLocaleString("en-IN"));
+const LABEL = {normal: "Normal", watch: "Watch", needs_look: "Needs a look", no_data: "No data"};
+const KIND = {frozen: "Frozen meter", zero_run: "Long zero run", spike: "Isolated spike", shared_event: "Shared site event"};
+const state = {site: null, building: null, date: null, qstatus: "pending", search: "", filter: "all"};
+
+async function api(path, options) {
+  const res = await fetch(API + path, options);
+  if (!res.ok) {
+    let msg = res.statusText;
+    try { const j = await res.json(); msg = j.detail || msg; } catch (e) {}
+    throw new Error(typeof msg === "string" ? msg : JSON.stringify(msg));
+  }
+  return res.json();
+}
+const pill = (s) => `<span class="pill s-${s}">${LABEL[s] || s}</span>`;
+const colorOf = (s) => (s === "needs_look" ? "var(--bd)" : s === "watch" ? "var(--wn)" : "var(--ok)");
+const bar = (pct, status) => `<div class="bar" role="img" aria-label="${pct == null ? "no limit" : pct + "% of limit"}"><i style="width:${Math.min(pct || 0, 100)}%;background:${colorOf(status)}"></i></div>`;
+function stats(items) { return `<div class="stats">${items.map((i) => `<div><b>${i[0]}</b><small>${i[1]}</small></div>`).join("")}</div>`; }
+function setAsOf(t) { $("#asOf").textContent = t ? "Data up to " + t : ""; }
+
+/* ---------- Overview ---------- */
+async function viewOverview() {
+  const d = await api(`/sites/${state.site}/overview`);
+  setAsOf(d.site.as_of);
+  const k = d.kpis, sc = d.status_counts, q = d.model_quality || {};
+  const rowsHtml = (list) => list.map((b) => `<tr class="click" data-b="${b.building_id}" tabindex="0">
+    <td>${esc(b.name)}<div class="mut">${esc(b.primary_use || "")}</div></td><td>${esc(b.transformer || "n/a")}</td>
+    <td>${bar(b.util_pct, b.status)}<div class="mut">${b.util_pct == null ? "no limit" : b.util_pct + "% of " + fmt(b.sanctioned_kw) + " kW"}</div></td>
+    <td class="num">${fmt(b.avoidable_kwh)} kWh<div class="mut">${d.site.currency} ${fmt(b.avoidable_cost)}</div></td><td>${pill(b.status)}</td></tr>`).join("");
+  $("#view").innerHTML = `
+    <h2>${esc(d.headline)}</h2><p class="sub">${esc(d.subline)}</p>
+    ${d.site.limits_simulated ? '<p class="note">Sanctioned loads and transformers are simulated for this dataset, so use the limit percentages to understand the screens, not as real billing facts.</p>' : ""}
+    ${stats([[fmt(k.demand_now_kw) + " kW", "campus demand in the last hour"],
+             [k.busiest_transformer ? k.busiest_transformer_peak_pct + "%" : "n/a", esc(k.busiest_transformer || "no transformers") + ", busiest this week"],
+             [sc.needs_look + " of " + k.buildings, "buildings need a look (" + sc.watch + " on watch)"],
+             [fmt(k.pending_flags), "readings waiting for your review"]])}
+    <div class="panel"><h3>What to check first<span>Select an item to inspect</span></h3>
+      ${d.check_first.length ? d.check_first.map((b) => `<div class="todo" data-b="${b.building_id}" tabindex="0"><b>${esc(b.name)}</b> ${pill(b.status)}
+        <span class="mut"> ${d.site.currency} ${fmt(b.avoidable_cost)} this week</span><p>${esc(b.reason)}</p></div>`).join("") : '<div class="pad">Nothing stands out this week.</div>'}
+    </div>
+    <div class="panel"><h3>All buildings<span>${k.buildings} buildings</span></h3>
+      <div class="tools"><label class="mut" for="q">Search</label><input id="q" type="text" placeholder="Building name" value="${esc(state.search)}">
+        <label class="mut" for="f">Show</label><select id="f"><option value="all">All</option><option value="needs_look">Needs a look</option><option value="watch">Watch</option><option value="normal">Normal</option></select></div>
+      <div class="scroll tall"><table class="tbl"><thead><tr><th>Building</th><th>Transformer</th><th>Peak vs limit</th><th class="num">Avoidable</th><th>Status</th></tr></thead>
+      <tbody id="rows"></tbody></table></div></div>
+    ${q.coverage_pct != null ? `<p class="mut">Expected-use model (${esc(q.model)}): ${q.coverage_pct}% of readings fall inside its expected range, typical error ${q.wape_pct}% (WAPE)${q.mae_improvement_vs_baseline_pct != null ? ", " + q.mae_improvement_vs_baseline_pct + "% smaller error than a simple typical-hour baseline" : ""}.</p>` : ""}`;
+  const paint = () => {
+    const s = state.search.toLowerCase();
+    $("#rows").innerHTML = rowsHtml(d.buildings.filter((b) => (state.filter === "all" || b.status === state.filter) && b.name.toLowerCase().includes(s)));
+  };
+  $("#f").value = state.filter;
+  $("#q").oninput = (e) => { state.search = e.target.value; paint(); };
+  $("#f").onchange = (e) => { state.filter = e.target.value; paint(); };
+  paint();
+}
+
+/* ---------- Buildings ---------- */
+function runsOf(arr) {
+  const out = []; let cur = [];
+  arr.forEach((v, i) => { if (v == null) { if (cur.length) out.push(cur); cur = []; } else cur.push(i); });
+  if (cur.length) out.push(cur);
+  return out;
+}
+function chart(p) {
+  const W = 640, H = 240, L = 40, R = 12, T = 12, B = 26;
+  const vals = [].concat(p.actual, p.q95, p.avg7).filter((v) => v != null);
+  if (!vals.length) return '<p class="pad mut">No readings for this day.</p>';
+  let top = Math.max.apply(null, vals) * 1.12;
+  if (p.sanctioned_kw && p.sanctioned_kw <= top * 1.5) top = Math.max(top, p.sanctioned_kw * 1.08);
+  const x = (h) => L + (h / 23) * (W - L - R), y = (v) => H - B - (v / top) * (H - B - T);
+  let g = "";
+  for (let k = 0; k <= 4; k++) { const v = (top / 4) * k; g += `<line x1="${L}" x2="${W - R}" y1="${y(v)}" y2="${y(v)}" stroke="var(--line)"/><text x="2" y="${y(v) + 4}">${Math.round(v)} kW</text>`; }
+  [0, 4, 8, 12, 16, 20, 23].forEach((h) => { g += `<text x="${x(h) - 12}" y="${H - 8}">${String(h).padStart(2, "0")}:00</text>`; });
+  let band = "", line = "", dots = "", avg = "";
+  runsOf(p.q95.map((v, i) => (v != null && p.q05[i] != null ? v : null))).forEach((r) => {
+    band += `<path d="${r.map((h, i) => (i ? "L" : "M") + x(h) + "," + y(p.q95[h])).join("")}${r.slice().reverse().map((h) => "L" + x(h) + "," + y(p.q05[h])).join("")}Z" fill="var(--band)"/>`;
+  });
+  runsOf(p.actual).forEach((r) => { line += `<path d="${r.map((h, i) => (i ? "L" : "M") + x(h) + "," + y(p.actual[h])).join("")}" fill="none" stroke="var(--acc)" stroke-width="2"/>`; });
+  runsOf(p.avg7).forEach((r) => { avg += `<path d="${r.map((h, i) => (i ? "L" : "M") + x(h) + "," + y(p.avg7[h])).join("")}" fill="none" stroke="var(--mut)" stroke-dasharray="4 3"/>`; });
+  p.actual.forEach((v, h) => { if (v != null) dots += `<circle cx="${x(h)}" cy="${y(v)}" r="3" fill="${p.states[h] === "high" ? "var(--bd)" : p.states[h] === "elevated" ? "var(--wn)" : "var(--acc)"}"/>`; });
+  let lim = "";
+  if (p.sanctioned_kw && p.sanctioned_kw <= top) lim = `<line x1="${L}" x2="${W - R}" y1="${y(p.sanctioned_kw)}" y2="${y(p.sanctioned_kw)}" stroke="var(--bd)" stroke-dasharray="6 4"/><text x="${W - R - 150}" y="${y(p.sanctioned_kw) - 4}">Sanctioned ${p.sanctioned_kw} kW</text>`;
+  return `<svg viewBox="0 0 ${W} ${H}" role="img" aria-label="Actual against expected load for ${esc(p.building.name)} on ${p.date}">${g}${band}${avg}${lim}${line}${dots}</svg>
+    <div class="leg"><span>Blue line: actual</span><span>Shaded band: expected range</span><span>Dashed grey: same hour, previous 7 days</span><span>Amber and red dots: above the range</span></div>`;
+}
+const part = (name, s) => `<div><b>${name}</b><br><span class="mut">${s.hours} hours: ${s.normal} normal, ${s.elevated} elevated, ${s.high} high<br>Average ${s.avg_kw == null ? "n/a" : s.avg_kw + " kW"}, peak ${s.peak_kw == null ? "n/a" : s.peak_kw + " kW"}</span></div>`;
+
+async function viewBuildings() {
+  const list = await api(`/sites/${state.site}/buildings`);
+  if (!list.length) { $("#view").innerHTML = '<div class="panel pad">No buildings found for this campus.</div>'; return; }
+  if (!list.some((b) => b.building_id === state.building)) { state.building = list[0].building_id; state.date = null; }
+  $("#view").innerHTML = `<h2>Is this building using what it should?</h2>
+    <p class="sub">The shaded band is the range this building normally stays inside for the hour, the weather and the day of the week. The blue line is what its meter recorded.</p>
+    <div class="bl"><div class="panel"><div class="tools"><input id="bq" type="text" placeholder="Search buildings" aria-label="Search buildings" value="${esc(state.search)}"></div>
+      <div class="pick tall" id="pick"></div></div><div id="detail"><p class="mut">Loading...</p></div></div>`;
+  const paintList = () => {
+    const s = state.search.toLowerCase();
+    $("#pick").innerHTML = list.filter((b) => b.name.toLowerCase().includes(s)).map((b) =>
+      `<button data-id="${b.building_id}" class="${b.building_id === state.building ? "on" : ""}">${esc(b.name)}<br><span class="mut">${LABEL[b.status] || ""}</span></button>`).join("");
+  };
+  paintList();
+  $("#bq").oninput = (e) => { state.search = e.target.value; paintList(); };
+  $("#pick").onclick = (e) => { const b = e.target.closest("button"); if (b) { state.building = +b.dataset.id; state.date = null; paintList(); loadDetail(); } };
+  async function loadDetail() {
+    const b = list.find((x) => x.building_id === state.building);
+    try {
+      const qs = state.date ? "?date=" + state.date : "";
+      const p = await api(`/sites/${state.site}/buildings/${state.building}/profile${qs}`);
+      state.date = p.date; setAsOf(p.as_of);
+      const peak = p.actual.filter((v) => v != null);
+      $("#detail").innerHTML = `<div class="panel"><h3>${esc(b.name)} ${pill(b.status)}<span>${esc(b.primary_use || "")}${b.transformer ? " on " + esc(b.transformer) : ""}</span></h3>
+        <div class="pad"><p style="margin:0">${esc(b.reason)}</p></div>
+        <div class="tools"><label class="mut" for="day">Day</label><input id="day" type="date" value="${p.date}" max="${(p.as_of || "").slice(0, 10)}"></div>
+        ${stats([[b.peak_kw == null ? "n/a" : b.peak_kw + " kW", "busiest hour this week" + (b.util_pct == null ? "" : " (" + b.util_pct + "% of limit)")],
+                 [peak.length ? Math.max.apply(null, peak).toFixed(1) + " kW" : "n/a", "busiest hour on " + p.date],
+                 [b.night_extra_kw == null ? "n/a" : (b.night_extra_kw > 0 ? "+" : "") + b.night_extra_kw + " kW", "overnight vs expected, this week"],
+                 [fmt(b.avoidable_kwh) + " kWh", "above range this week (" + b.anomaly_hours + " hours)"]])}
+        ${chart(p)}
+        <div class="pad" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:12px">${part("Daytime 06:00 to 22:00", p.daytime)}${part("Overnight 22:00 to 06:00", p.overnight)}</div></div>
+        <details class="panel"><summary>Hourly table</summary><div class="scroll"><table class="tbl"><thead><tr><th>Hour</th><th class="num">Actual</th><th class="num">Expected range</th><th>State</th></tr></thead><tbody>
+        ${p.hours.map((h) => `<tr><td>${String(h).padStart(2, "0")}:00</td><td class="num">${p.actual[h] == null ? "n/a" : p.actual[h] + " kW"}</td><td class="num">${p.q05[h] == null ? "n/a" : p.q05[h] + " to " + p.q95[h] + " kW"}</td><td>${p.states[h]}</td></tr>`).join("")}
+        </tbody></table></div></details>`;
+      $("#day").onchange = (e) => { state.date = e.target.value; loadDetail(); };
+    } catch (e) { $("#detail").innerHTML = `<div class="err">${esc(e.message)}</div>`; }
+  }
+  loadDetail();
+}
+
+/* ---------- Transformers ---------- */
+async function viewTransformers() {
+  const d = await api(`/sites/${state.site}/transformers`);
+  setAsOf(d.site.as_of);
+  $("#view").innerHTML = `<h2>Can the equipment handle the load?</h2>
+    <p class="sub">Each transformer is rated in kVA. Its load in kW is converted using a power factor of ${d.power_factor}: kVA = kW divided by power factor.</p>
+    ${d.site.limits_simulated ? '<p class="note">Transformers and their ratings are simulated for this dataset (BDG2 has none).</p>' : ""}
+    ${stats([[fmt(d.total_capacity_kva) + " kVA", "total rated capacity"], [fmt(d.total_current_kw) + " kW", "combined load in the last hour"], [d.transformers.length, "transformers"]])}
+    ${d.transformers.map((t) => `<div class="panel"><h3>${esc(t.name)} ${pill(t.status)}<span>${fmt(t.capacity_kva)} kVA rated, ${fmt(t.rated_kw)} kW usable</span></h3>
+      <div class="pad">${bar(t.peak_pct, t.status)}<p class="mut" style="margin:6px 0 0">Now ${fmt(t.current_kw)} kW (${t.now_pct}%). Busiest hour this week ${fmt(t.peak_kw)} kW (${t.peak_pct}%). Spare at peak ${fmt(t.headroom_kw)} kW.</p></div>
+      <details><summary>${t.buildings.length} buildings on this transformer</summary><div class="scroll"><table class="tbl"><thead><tr><th>Building</th><th class="num">Now</th><th class="num">Share</th><th>Status</th></tr></thead><tbody>
+      ${t.buildings.map((b) => `<tr class="click" data-b="${b.building_id}" tabindex="0"><td>${esc(b.name)}</td><td class="num">${fmt(b.current_kw)} kW</td><td class="num">${b.share_pct == null ? "n/a" : b.share_pct + "%"}</td><td>${pill(b.status)}</td></tr>`).join("")}
+      </tbody></table></div></details></div>`).join("")}`;
+}
+
+/* ---------- Data quality ---------- */
+async function viewQuality() {
+  const d = await api(`/sites/${state.site}/quality?status=${state.qstatus}&limit=100`);
+  const s = d.summary;
+  $("#view").innerHTML = `<h2>${s.verified_pct == null ? "No readings checked yet." : s.verified_pct + "% of this week’s readings passed the checks."}</h2>
+    <p class="sub">${fmt(s.pending)} flagged items are waiting for your decision. Nothing is ever deleted: marking a reading as a meter error only leaves it out of peaks and totals. Marking it real keeps it.</p>
+    ${stats([[fmt(s.readings_checked), "readings checked this week"], [fmt(s.flagged_readings), "of them look suspicious"], [fmt(s.pending), "waiting for review"], [fmt(s.resolved_error + s.resolved_real), "already resolved (" + s.resolved_error + " errors, " + s.resolved_real + " real)"]])}
+    <div class="panel"><h3>Flagged readings<span>Showing up to 100</span></h3>
+      <div class="tools"><div class="tabs">${["pending", "error", "real", "all"].map((k) => `<button data-s="${k}" class="${state.qstatus === k ? "on" : ""}">${{pending: "Pending", error: "Marked error", real: "Kept as real", all: "All"}[k]}</button>`).join("")}</div>
+        <span class="mut">Waiting by type: ${Object.keys(s.pending_by_kind).map((k) => (KIND[k] || k) + " " + s.pending_by_kind[k]).join(", ") || "none"}</span></div>
+      ${d.flags.length ? d.flags.map((f) => `<div class="todo" style="cursor:default"><span class="pill s-watch">${KIND[f.kind] || f.kind}</span> <b>${esc(f.building)}</b>
+        <span class="mut">${esc(f.start)}${f.end !== f.start ? " to " + esc(f.end) : ""}${f.building_count > 1 ? ", " + f.building_count + " buildings" : ""}</span><p>${esc(f.detail)}</p>
+        <p><button class="btn main" data-r="${f.id}:error">${f.kind === "shared_event" ? "Treat as a data error" : "This is a meter error"}</button><button class="btn" data-r="${f.id}:real">Keep as real use</button>
+        ${f.status !== "pending" ? `<button class="btn" data-r="${f.id}:pending">Undo</button> <b>${f.status === "error" ? "Marked as error" : "Kept as real"}</b>` : ""}</p></div>`).join("") : '<div class="pad">Nothing here.</div>'}
+    </div>`;
+}
+
+/* ---------- Settings ---------- */
+async function viewSettings() {
+  const s = await api(`/sites/${state.site}/settings`);
+  $("#view").innerHTML = `<h2>Settings for ${esc(state.site)}</h2><p class="sub">Facts the meter data cannot tell us. Changes apply to the next screen you open.</p>
+    <div class="panel"><form class="set" id="sf">
+      <label>Electricity tariff per kWh<input name="tariff_per_kwh" type="number" step="0.01" min="0.01" value="${s.tariff_per_kwh}"></label>
+      <label>Currency label<input name="currency" type="text" maxlength="8" value="${esc(s.currency)}"></label>
+      <label>Power factor (0.3 to 1)<input name="power_factor" type="number" step="0.01" min="0.31" max="1" value="${s.power_factor}"></label>
+      <label>Watch level, percent of limit<input name="watch_pct" type="number" step="1" value="${s.watch_pct}"></label>
+      <label>Needs-a-look level, percent of limit<input name="needs_look_pct" type="number" step="1" value="${s.needs_look_pct}"></label>
+      <div><button class="btn main" type="submit">Save settings</button> <span id="msg" class="mut"></span></div></form></div>
+    <p class="mut">Sanctioned loads and transformer ratings are simulated from each building’s normal busiest hour. In a real deployment the owner would type them in from the electricity bill and the transformer nameplate.</p>`;
+  $("#sf").onsubmit = async (e) => {
+    e.preventDefault();
+    const f = new FormData(e.target);
+    const body = {tariff_per_kwh: +f.get("tariff_per_kwh"), currency: f.get("currency"), power_factor: +f.get("power_factor"), watch_pct: +f.get("watch_pct"), needs_look_pct: +f.get("needs_look_pct")};
+    try { await api(`/sites/${state.site}/settings`, {method: "PUT", headers: {"Content-Type": "application/json"}, body: JSON.stringify(body)}); $("#msg").textContent = "Saved."; }
+    catch (err) { $("#msg").textContent = "Could not save: " + err.message; }
+  };
+}
+
+/* ---------- wiring ---------- */
+const VIEWS = {overview: viewOverview, buildings: viewBuildings, transformers: viewTransformers, quality: viewQuality, settings: viewSettings};
+async function render() {
+  const name = (location.hash || "#overview").slice(1);
+  const view = VIEWS[name] || viewOverview;
+  document.querySelectorAll("#nav a").forEach((a) => a.classList.toggle("on", a.getAttribute("href") === "#" + (VIEWS[name] ? name : "overview")));
+  if (!state.site) return;
+  $("#view").innerHTML = '<p class="mut">Loading...</p>';
+  try { await view(); } catch (e) { setAsOf(""); $("#view").innerHTML = `<div class="err"><b>Could not load this screen.</b><br>${esc(e.message)}</div>`; }
+}
+document.addEventListener("click", async (e) => {
+  const row = e.target.closest("[data-b]");
+  if (row && !e.target.closest("button")) { state.building = +row.dataset.b; state.date = null; location.hash = "#buildings"; return; }
+  const tab = e.target.closest("[data-s]");
+  if (tab) { state.qstatus = tab.dataset.s; render(); return; }
+  const rv = e.target.closest("[data-r]");
+  if (rv) {
+    const [id, decision] = rv.dataset.r.split(":");
+    rv.disabled = true;
+    try { await api(`/sites/${state.site}/quality/${id}/review`, {method: "POST", headers: {"Content-Type": "application/json"}, body: JSON.stringify({decision})}); }
+    catch (err) { alert("Could not save the decision: " + err.message); }
+    render();
+  }
+});
+document.addEventListener("keydown", (e) => { if (e.key === "Enter" && e.target.matches("[data-b]")) e.target.click(); });
+window.addEventListener("hashchange", render);
+
+async function start() {
+  try {
+    const sites = await api("/sites");
+    if (!sites.length) { $("#view").innerHTML = '<div class="err">No campuses found. Run the loader first (scripts/load_bdg2.py).</div>'; return; }
+    const sel = $("#siteSel");
+    sel.innerHTML = sites.map((s) => `<option value="${esc(s.code)}">${esc(s.code)} (${s.buildings} buildings)</option>`).join("");
+    let saved = null; try { saved = localStorage.getItem("site"); } catch (e) {}
+    state.site = sites.some((s) => s.code === saved) ? saved : sites[0].code;
+    sel.value = state.site;
+    sel.onchange = () => { state.site = sel.value; state.building = null; state.date = null; state.search = ""; try { localStorage.setItem("site", state.site); } catch (e) {} render(); };
+    render();
+  } catch (e) { $("#view").innerHTML = `<div class="err"><b>Could not reach the backend.</b><br>${esc(e.message)}</div>`; }
+}
+start();
+</script>
+</body>
+</html>

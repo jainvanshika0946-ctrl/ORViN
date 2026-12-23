@@ -1,0 +1,24 @@
+# Large raw BDG2 wide CSV (>100 MB GitHub limit; per-site CSVs are in energy-optimizer-update/data/)
+raw/electricity.csv
+
+# Local IDE / OS artifacts
+.vscode/
+.DS_Store
+Thumbs.db
+
+# Environments, caches, and build outputs
+**/.venv/
+**/node_modules/
+**/__pycache__/
+**/.pytest_cache/
+frontend/dist/
+frontend/build/
+*.pyc
+*.log
+
+# Local secrets and runtime state
+.env
+frontend/.env*
+!frontend/.env.example
+energy-optimizer-update/.env
+energy-optimizer-update/data/desk_state.json
